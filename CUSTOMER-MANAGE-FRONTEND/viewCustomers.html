@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Customers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            border: none;
+            padding: 20px;
+        }
+
+        .search-card .card-header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+            border: none;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 15px;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #e3f2fd;
+            transform: scale(1.01);
+        }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .nav-buttons .btn {
+            margin-left: 10px;
+        }
+
+        .search-results-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .container-fluid {
+                padding: 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .nav-buttons {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <a href="dashboard.html" class="btn btn-secondary">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+        <a href="addCustomer.html" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Customer
+        </a>
+    </div>
+
+    <div class="container-fluid">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-users"></i> View All Customers</h1>
+            <p class="mb-0">Browse, search, and manage your customer database</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="card search-card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-search"></i> Search Customers
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Search by ID -->
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <label for="searchId" class="form-label">
+                            <i class="fas fa-hashtag text-primary"></i> Search by ID:
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="searchId" placeholder="Enter ID">
+                            <button class="btn btn-primary" type="button" onclick="searchCustomerById()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search by Name -->
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <label for="searchName" class="form-label">
+                            <i class="fas fa-user text-success"></i> Search by Name:
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchName" placeholder="Enter name">
+                            <button class="btn btn-success" type="button" onclick="searchCustomerByName()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search by Address -->
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <label for="searchAddress" class="form-label">
+                            <i class="fas fa-map-marker-alt text-warning"></i> Search by Address:
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchAddress" placeholder="Enter address">
+                            <button class="btn btn-warning" type="button" onclick="searchCustomerByAddress()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search by Salary -->
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <label for="searchSalary" class="form-label">
+                            <i class="fas fa-dollar-sign text-info"></i> Search by Salary:
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="searchSalary" placeholder="Enter salary" step="0.01">
+                            <button class="btn btn-info" type="button" onclick="searchCustomerBySalary()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action buttons -->
+                <div class="row mt-3">
+                    <div class="col-12 text-center">
+                        <button class="btn btn-secondary me-2" onclick="clearSearch()">
+                            <i class="fas fa-times"></i> Clear Search
+                        </button>
+                        <button class="btn btn-primary me-2" onclick="loadAllCustomers()">
+                            <i class="fas fa-sync-alt"></i> Refresh All
+                        </button>
+                        <button class="btn btn-success" onclick="exportToCSV()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Section -->
+        <div id="searchResults" class="mb-4">
+            <!-- Search results will be displayed here -->
+        </div>
+
+        <!-- Customer List Section -->
+        <div class="card position-relative">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-list"></i> Customer Database
+                </h3>
+            </div>
+            <div class="card-body">
+                <div id="customerCount" class="search-results-badge mb-3">
+                    <i class="fas fa-users"></i> Loading customers...
+                </div>
+                <div class="table-responsive">
+                    <table id="tblCustomers" class="table table-hover">
+                        <!-- Customer data will be loaded here -->
+                    </table>
+                </div>
+            </div>
+            <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="mt-2">Loading customers...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="viewCustomers.js"></script>
+</body>
+</html>
